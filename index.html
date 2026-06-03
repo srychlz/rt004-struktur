@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Organisasi RT 004 RW 007</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0d3b1e 0%, #1a5c33 50%, #0d3b1e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .org-chart {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* Title */
+        .chart-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .chart-title .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            backdrop-filter: blur(4px);
+        }
+        .chart-title h1 {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .chart-title .subtitle {
+            color: rgba(255,255,255,0.7);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Ketua - Center big card */
+        .ketua-section {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .ketua-card {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a5c33 0%, #2d7a4a 100%);
+            color: #fff;
+            border-radius: 16px;
+            padding: 24px 40px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(26,92,51,0.3);
+            position: relative;
+        }
+        .ketua-card .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+        .ketua-card .jabatan {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+        .ketua-card .nama {
+            font-size: 20px;
+            font-weight: 800;
+        }
+        .ketua-card .wilayah {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        /* Connector lines */
+        .connector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .connector .line {
+            width: 2px;
+            height: 30px;
+            background: #c8e6c9;
+        }
+        .connector-horizontal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .connector-horizontal .line-left,
+        .connector-horizontal .line-right {
+            height: 2px;
+            flex: 1;
+            background: #c8e6c9;
+        }
+        .connector-horizontal .line-down-left,
+        .connector-horizontal .line-down-right {
+            width: 2px;
+            height: 20px;
+            background: #c8e6c9;
+            position: absolute;
+            bottom: -20px;
+        }
+        .connector-horizontal .line-down-left { left: 25%; }
+        .connector-horizontal .line-down-right { right: 25%; }
+
+        /* Section label */
+        .section-label {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #999;
+            margin-bottom: 16px;
+        }
+
+        /* Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        /* Person card */
+        .person-card {
+            background: #f8faf8;
+            border: 2px solid #e8f5e9;
+            border-radius: 14px;
+            padding: 18px 12px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .person-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            border-color: #a5d6a7;
+        }
+        .person-card .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .person-card .avatar.green { background: linear-gradient(135deg, #c8e6c9, #a5d6a7); }
+        .person-card .avatar.blue { background: linear-gradient(135deg, #bbdefb, #90caf9); }
+        .person-card .avatar.orange { background: linear-gradient(135deg, #ffe0b2, #ffcc80); }
+        .person-card .avatar.purple { background: linear-gradient(135deg, #e1bee7, #ce93d8); }
+        .person-card .avatar.red { background: linear-gradient(135deg, #ffcdd2, #ef9a9a); }
+        .person-card .avatar.teal { background: linear-gradient(135deg, #b2dfdb, #80cbc4); }
+
+        .person-card .jabatan {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #888;
+            margin-bottom: 4px;
+        }
+        .person-card .nama {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a5c33;
+        }
+
+        /* Sie section */
+        .sie-section {
+            background: #f0f7f2;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .sie-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a5c33;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sie-title .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+        }
+        .sie-members {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .member-tag {
+            background: #fff;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Footer */
+        .chart-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid #e8f5e9;
+        }
+        .chart-footer p {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        .chart-footer .lokasi {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a5c33;
+        }
+
+        /* Decorative */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c8e6c9, transparent);
+            margin: 24px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="org-chart">
+    <div class="chart-title">
+        <div class="badge">Struktur Organisasi</div>
+        <h1>RT 004 RW 007</h1>
+        <div class="subtitle">Gang Kenanga Hijau</div>
+    </div>
+
+    <div class="card">
+        <!-- Ketua RT -->
+        <div class="ketua-section">
+            <div class="ketua-card">
+                <div class="icon">👨‍💼</div>
+                <div class="jabatan">Ketua RT 004</div>
+                <div class="nama">[Nama Ketua RT]</div>
+                <div class="wilayah">RW 007 - Gang Kenanga Hijau</div>
+            </div>
+        </div>
+
+        <div class="connector"><div class="line"></div></div>
+
+        <!-- Sekretaris & Bendahara -->
+        <div class="section-label">Pengurus Inti</div>
+        <div class="grid-2">
+            <div class="person-card">
+                <div class="avatar blue">📝</div>
+                <div class="jabatan">Sekretaris</div>
+                <div class="nama">[Nama Sekretaris]</div>
+            </div>
+            <div class="person-card">
+                <div class="avatar orange">💰</div>
+                <div class="jabatan">Bendahara</div>
+                <div class="nama">[Nama Bendahara]</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Sie-Sie -->
+        <div class="section-label">Seksi-Seksi</div>
+
+        <div class="sie-section">
+            <div class="sie-title"><span class="dot"></span> Sie Keamanan & Ketertiban</div>
+            <div class="sie-members">
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+            </div>
+        </div>
+
+        <div class="sie-section">
+            <div class="sie-title"><span class="dot" style="background:#2196f3"></span> Sie Kebersihan & Lingkungan</div>
+            <div class="sie-members">
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+            </div>
+        </div>
+
+        <div class="sie-section">
+            <div class="sie-title"><span class="dot" style="background:#ff9800"></span> Sie Sosial & Kesejahteraan</div>
+            <div class="sie-members">
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+            </div>
+        </div>
+
+        <div class="sie-section">
+            <div class="sie-title"><span class="dot" style="background:#9c27b0"></span> Sie Kegiatan & Perayaan</div>
+            <div class="sie-members">
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+            </div>
+        </div>
+
+        <div class="sie-section">
+            <div class="sie-title"><span class="dot" style="background:#f44336"></span> Sie Agama & Pendidikan</div>
+            <div class="sie-members">
+                <span class="member-tag">[Nama]</span>
+                <span class="member-tag">[Nama]</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="chart-footer">
+            <p class="lokasi">🏘️ Gang Kenanga Hijau - RT 004 RW 007</p>
+            <p>Dikelola oleh Pengurus RT 004</p>
+            <p>© 2026</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
